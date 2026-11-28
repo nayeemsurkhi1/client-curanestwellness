@@ -21,6 +21,7 @@ shutil.copy2(ROOT / "admin.html", OUTPUT / "admin.html")
 (OUTPUT / "js").mkdir(parents=True, exist_ok=True)
 shutil.copy2(ROOT / "css" / "admin.css", OUTPUT / "css" / "admin.css")
 shutil.copy2(ROOT / "js" / "admin.js", OUTPUT / "js" / "admin.js")
+shutil.copy2(ROOT / "js" / "image-overrides.js", OUTPUT / "js" / "image-overrides.js")
 
 for name in ("fonts.googleapis.com", "fonts.gstatic.com"):
     if (ROOT / name).is_dir():
@@ -84,6 +85,11 @@ for path in OUTPUT.rglob("*"):
             )
 
     if path.name == "index.html":
+        content = content.replace(
+            "</body>",
+            '<script src="js/image-overrides.js" defer></script></body>',
+            1,
+        )
         content = content.replace(
             "</nav>",
             '<a href="admin.html" class="text-sm text-forest/80 hover:text-gold transition">Admin Update</a></nav>',
