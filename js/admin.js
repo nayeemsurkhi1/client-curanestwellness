@@ -3,7 +3,7 @@
   const SESSION_KEY = "curanestDemoAdmin";
   const DEMO_USER = "admin";
   const DEMO_PASSWORD = "CuraNest@2026"; // Demo-only credential; not secure authentication.
-  const fields = ["heroEyebrow","heroTitle","heroAccent","heroDescription","aboutTitle","aboutDescription","phone","email","location","seoTitle","seoDescription"];
+  const fields = ["heroEyebrow","heroTitle","heroAccent","heroDescription","aboutTitle","aboutDescription","phone","email","location","seoTitle","seoDescription","service1Title","service1Description","service2Title","service2Description","service3Title","service3Description","service4Title","service4Description","service5Title","service5Description","service6Title","service6Description"];
   const defaults = {
     heroEyebrow:"Heal • Balance • Transform",
     heroTitle:"Reverse Lifestyle Diseases",
@@ -13,7 +13,19 @@
     aboutDescription:"At CURANEST, we believe wellbeing is supported when the body, mind, emotions and everyday habits are considered together. Founded by Aafreen Jahan — Acupuncturist & Nutritionist — CURANEST offers holistic therapies, nutrition guidance and lifestyle support.",
     phone:"+91 90360 93733",email:"curanestholistic@gmail.com",location:"In-Clinic • Bangalore",
     seoTitle:"CURANEST | Holistic Health Hub in Bangalore",
-    seoDescription:"Explore acupuncture, hijama, nutrition and holistic wellness guidance at CURANEST Holistic Health Hub, Bangalore."
+    seoDescription:"Explore acupuncture, hijama, nutrition and holistic wellness guidance at CURANEST Holistic Health Hub, Bangalore.",
+    service1Title:"Acupuncture Therapy",
+    service1Description:"Learn about acupuncture and discuss whether it may be suitable for your needs.",
+    service2Title:"Hijama / Cupping",
+    service2Description:"Explore traditional cupping practice, including safety and suitability considerations.",
+    service3Title:"Nutrition Guidance",
+    service3Description:"Personalized nutrition and everyday food guidance aligned with your goals.",
+    service4Title:"Acupressure",
+    service4Description:"Learn about pressure-point practices and discuss appropriate use with a practitioner.",
+    service5Title:"Emotional Wellness Support",
+    service5Description:"Supportive conversations and lifestyle practices for stress and emotional wellbeing.",
+    service6Title:"Moxa Therapy",
+    service6Description:"Discuss traditional moxibustion and important precautions before considering treatment."
   };
   const loginView = document.getElementById("loginView");
   const dashboard = document.getElementById("dashboard");
