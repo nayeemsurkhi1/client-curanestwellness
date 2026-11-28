@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nayeemsurkhi1.github.io/client-curanestwellness/sitemap.xml
