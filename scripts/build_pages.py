@@ -15,6 +15,13 @@ if not (SOURCE / "index.html").is_file() or not (SOURCE / "assets").is_dir():
 shutil.rmtree(OUTPUT, ignore_errors=True)
 shutil.copytree(SOURCE, OUTPUT)
 
+# Include the static admin demo and its assets in the published Pages artifact.
+shutil.copy2(ROOT / "admin.html", OUTPUT / "admin.html")
+(OUTPUT / "css").mkdir(parents=True, exist_ok=True)
+(OUTPUT / "js").mkdir(parents=True, exist_ok=True)
+shutil.copy2(ROOT / "css" / "admin.css", OUTPUT / "css" / "admin.css")
+shutil.copy2(ROOT / "js" / "admin.js", OUTPUT / "js" / "admin.js")
+
 for name in ("fonts.googleapis.com", "fonts.gstatic.com"):
     if (ROOT / name).is_dir():
         shutil.copytree(ROOT / name, OUTPUT / name, dirs_exist_ok=True)
@@ -75,6 +82,12 @@ for path in OUTPUT.rglob("*"):
                 '<link rel="icon" type="image/png" href="assets/curanest-logo-CLrddbc1.png" />',
                 1,
             )
+
+    if path.name == "index.html":
+        content = content.replace(
+            "</nav>",
+            '<a href="admin.html" class="text-sm text-forest/80 hover:text-gold transition">Admin Update</a></nav>',
+        )
 
     content = content.replace("/assets/", f"{PROJECT_BASE}/assets/")
 
