@@ -1,0 +1,56 @@
+name: Deploy CuraNest live-design site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Prepare original website for GitHub Pages
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          source = Path('curanestwellness.com')
+          target = Path('_site')
+          if not (source / 'index.html').is_file():
+              raise SystemExit('Missing downloaded CuraNest website')
+          shutil.copytree(source, target)
+          html = target / 'index.html'
+          text = html.read_text(encoding='utf-8')
+          # A project Pages site is hosted under /client-curanestwellness/.
+          # Keep all bundled assets relative to the published index.
+          text = text.replace('src="/assets/', 'src="assets/')
+          text = text.replace('href="/assets/', 'href="assets/')
+          text = text.replace("src='/assets/", "src='assets/")
+          text = text.replace("href='/assets/", "href='assets/")
+          text = text.replace('../fonts.googleapis.com/', 'https://fonts.googleapis.com/')
+          text = text.replace('../www.google.com/maps/', 'https://www.google.com/maps?')
+          html.write_text(text, encoding='utf-8')
+          (target / '.nojekyll').touch()
+          PY
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
