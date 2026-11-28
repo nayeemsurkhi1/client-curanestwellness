@@ -1,5 +1,7 @@
 """Publish the downloaded production site with GitHub Pages project-path support."""
+from html import unescape
 from pathlib import Path
+import re
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +19,34 @@ for name in ("fonts.googleapis.com", "fonts.gstatic.com"):
     if (ROOT / name).is_dir():
         shutil.copytree(ROOT / name, OUTPUT / name, dirs_exist_ok=True)
 
+def repair_static_anchor(match):
+    attrs = match.group("attrs")
+    body = match.group("body")
+    visible = re.sub(r"<!--.*?-->|<[^>]+>", " ", body, flags=re.S)
+    visible = " ".join(unescape(visible).split())
+
+    if "<img" in body:
+        target = "#top"
+    elif visible == "Home":
+        target = "#top"
+    elif visible == "About":
+        target = "#about"
+    elif visible == "Services" or visible.startswith("View this therapy"):
+        target = "#services"
+    elif visible in ("Consultation", "Book Now"):
+        target = "#consultation"
+    elif visible == "Testimonials":
+        target = "#testimonials"
+    elif visible == "Blog" or visible.startswith("Read this wellness article"):
+        target = "#blog"
+    elif visible == "Contact":
+        target = "#contact"
+    else:
+        return match.group(0)
+
+    attrs = re.sub(r'href="index\.html"', f'href="{target}"', attrs, count=1)
+    return f"<a{attrs}>{body}</a>"
+
 for path in OUTPUT.rglob("*"):
     if not path.is_file() or path.suffix.lower() not in (".html", ".js", ".css"):
         continue
@@ -32,14 +62,22 @@ for path in OUTPUT.rglob("*"):
             'src="../www.google.com/maps/q=Bangalore&amp;output=embed"',
             'src="https://www.google.com/maps?q=Bangalore&amp;output=embed"',
         )
-        content = content.replace('href="index.html"', 'href="./"')
+        content = re.sub(
+            r'<a href="index\.html"(?P<attrs>[^>]*)>(?P<body>.*?)</a>',
+            repair_static_anchor,
+            content,
+            flags=re.S,
+        )
+        if 'rel="icon"' not in content:
+            content = content.replace(
+                '<meta name="viewport" content="width=device-width, initial-scale=1" />',
+                '<meta name="viewport" content="width=device-width, initial-scale=1" />\n'
+                '<link rel="icon" type="image/png" href="assets/curanest-logo-CLrddbc1.png" />',
+                1,
+            )
 
-    # Vite assets are served from the GitHub Pages project subpath.
     content = content.replace("/assets/", f"{PROJECT_BASE}/assets/")
 
-    # TanStack Router must strip the GitHub Pages project prefix before
-    # matching the application's "/" homepage route. Without this,
-    # hydration has only the root match and throws "Invariant failed".
     if path.name == "index-MduAJsXI.js":
         old = 'n.update({basepath:"",serializationAdapters:l})'
         new = f'n.update({{basepath:"{PROJECT_BASE}",serializationAdapters:l}})'
