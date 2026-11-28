@@ -99,7 +99,7 @@
     const overrides = getImageOverrides();
     imageList.replaceChildren();
     [...doc.images].forEach((img, index) => {
-      const original = img.getAttribute("src") || img.src;
+      const original = img.dataset.originalSrc || img.getAttribute("src") || img.src;
       const current = overrides[String(index)];
       const card = document.createElement("article");
       card.className = "image-manager-card";
