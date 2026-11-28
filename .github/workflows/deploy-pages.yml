@@ -1,15 +1,21 @@
 name: Deploy CuraNest website to GitHub Pages
+
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - feature/curanest-clean-architecture
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: github-pages
   cancel-in-progress: true
+
 jobs:
   deploy:
     environment:
