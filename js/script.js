@@ -11,7 +11,19 @@
     email: "curanestholistic@gmail.com",
     location: "In-Clinic • Bangalore",
     seoTitle: "CURANEST | Holistic Health Hub in Bangalore",
-    seoDescription: "Explore acupuncture, hijama, nutrition and holistic wellness guidance at CURANEST Holistic Health Hub, Bangalore."
+    seoDescription: "Explore acupuncture, hijama, nutrition and holistic wellness guidance at CURANEST Holistic Health Hub, Bangalore.",
+    service1Title: "Acupuncture Therapy",
+    service1Description: "Learn about acupuncture and discuss whether it may be suitable for your needs.",
+    service2Title: "Hijama / Cupping",
+    service2Description: "Explore traditional cupping practice, including safety and suitability considerations.",
+    service3Title: "Nutrition Guidance",
+    service3Description: "Personalized nutrition and everyday food guidance aligned with your goals.",
+    service4Title: "Acupressure",
+    service4Description: "Learn about pressure-point practices and discuss appropriate use with a practitioner.",
+    service5Title: "Emotional Wellness Support",
+    service5Description: "Supportive conversations and lifestyle practices for stress and emotional wellbeing.",
+    service6Title: "Moxa Therapy",
+    service6Description: "Discuss traditional moxibustion and important precautions before considering treatment."
   };
   const readContent = () => {
     try { return { ...defaults, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") }; }
