@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CURANEST Admin | Demo Content Editor</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/admin.css"></head>
+<body>
+<header class="admin-top"><div class="brand">CuraNest <small>CONTENT MANAGEMENT DEMO</small></div><a href="index.html">← View website</a></header>
+<main class="wrap">
+<section class="login-card" id="loginView"><p class="pill">DEMO ADMIN ACCESS</p><h1>Welcome back</h1><p class="muted">Sign in to edit the CuraNest website content for this browser demo.</p>
+<form id="loginForm"><div class="field"><label for="username">Username</label><input id="username" name="username" autocomplete="username" required value="admin"></div><div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div><p class="error" id="loginError" aria-live="polite"></p><button class="btn gold full" type="submit">Sign in to dashboard</button></form>
+<div class="demo-hint"><b>Demo login</b><br>Username: admin<br>Password: CuraNest@2026</div>
+</section>
+<section class="dashboard" id="dashboard">
+<div class="dashboard-head"><div><p class="pill">ADMIN DASHBOARD</p><h1 class="page-title">Website content editor</h1><p class="muted">Update the content below and save to preview it on the public website in this same browser.</p></div><div class="actions"><a class="btn gold" href="index.html" target="_blank" rel="noopener">Preview website ↗</a><button class="btn ghost" id="logout" type="button">Log out</button></div></div>
+<div class="dashboard-grid"><aside class="side-card"><b>Quick sections</b><a href="#heroEditor">Homepage hero</a><a href="#aboutEditor">About CuraNest</a><a href="#servicesEditor">Services</a><a href="#contactEditor">Contact details</a><a href="#seoEditor">SEO settings</a><div class="notice">Demo mode: edits are saved in this browser only.</div></aside>
+<div class="editor-card"><form id="contentForm">
+<section id="heroEditor"><h2>Homepage hero</h2><p class="muted">Edit the main headline and introduction shown above the fold.</p><div class="editor-grid">
+<div class="field"><label>Eyebrow text</label><input name="heroEyebrow"></div><div class="field"><label>Headline</label><input name="heroTitle"></div>
+<div class="field wide"><label>Gold headline line</label><input name="heroAccent"></div><div class="field wide"><label>Introduction</label><textarea name="heroDescription"></textarea></div></div></section>
+<hr>
+<section id="aboutEditor"><h2>About CuraNest</h2><div class="editor-grid"><div class="field wide"><label>About heading</label><textarea name="aboutTitle"></textarea></div><div class="field wide"><label>About description</label><textarea name="aboutDescription"></textarea></div></div></section>
+<hr>
+<section id="servicesEditor"><h2>Services content</h2><p class="muted">Edit the first six featured service cards on the public homepage.</p><div class="editor-grid">
+<div class="field"><label>Service 1 title</label><input name="service1Title"></div><div class="field"><label>Service 1 description</label><textarea name="service1Description"></textarea></div>
+<div class="field"><label>Service 2 title</label><input name="service2Title"></div><div class="field"><label>Service 2 description</label><textarea name="service2Description"></textarea></div>
+<div class="field"><label>Service 3 title</label><input name="service3Title"></div><div class="field"><label>Service 3 description</label><textarea name="service3Description"></textarea></div>
+<div class="field"><label>Service 4 title</label><input name="service4Title"></div><div class="field"><label>Service 4 description</label><textarea name="service4Description"></textarea></div>
+<div class="field"><label>Service 5 title</label><input name="service5Title"></div><div class="field"><label>Service 5 description</label><textarea name="service5Description"></textarea></div>
+<div class="field"><label>Service 6 title</label><input name="service6Title"></div><div class="field"><label>Service 6 description</label><textarea name="service6Description"></textarea></div>
+</div></section>
+<hr>
+<section id="contactEditor"><h2>Contact details</h2><div class="editor-grid"><div class="field"><label>Phone number</label><input name="phone"></div><div class="field"><label>Email address</label><input name="email" type="email"></div><div class="field wide"><label>Clinic location label</label><input name="location"></div></div></section>
+<hr>
+<section id="seoEditor"><h2>SEO settings</h2><p class="muted">These values update the page title and meta description in the browser. A production SEO deployment also needs crawlable published metadata.</p><div class="editor-grid"><div class="field wide"><label>SEO page title</label><input name="seoTitle" maxlength="70"></div><div class="field wide"><label>Meta description</label><textarea name="seoDescription" maxlength="180"></textarea></div></div></section>
+<div class="notice"><b>Important:</b> This is a static GitHub Pages demo. The demo login is not secure authentication, and browser-local edits are not published to GitHub or shared with other visitors. Production editing requires a secured backend/CMS and database.</div>
+<div class="actions"><button class="btn gold" type="submit">Save website content</button><button class="btn ghost" type="button" id="resetContent">Reset demo content</button><span class="status" id="saveStatus" role="status"></span></div>
+</form></div></div>
+</section>
+</main>
+<script src="js/admin.js" defer></script>
+</body></html>
