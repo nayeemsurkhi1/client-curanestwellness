@@ -1,6 +1,7 @@
 (() => {
 "use strict";
-const KEY="curanestClinicErpDemo";\nconst USER_KEY="curanestClinicErpUsers";
+const KEY="curanestClinicErpDemo";
+const USER_KEY="curanestClinicErpUsers";
 const demoPatients=[
 {id:"CN-1001",name:"Aarav Sharma",phone:"+91 90000 00001",dob:"1988-04-12",gender:"Male",emergency:"Demo contact 90000 00101",status:"Active",lastVisit:"2026-11-26",address:"Indiranagar, Bengaluru",notes:"Sample: nutrition consultation requested."},
 {id:"CN-1002",name:"Aisha Khan",phone:"+91 90000 00002",dob:"1992-09-03",gender:"Female",emergency:"Demo contact 90000 00102",status:"Follow-up",lastVisit:"2026-11-25",address:"RT Nagar, Bengaluru",notes:"Sample: follow-up appointment."},
@@ -45,7 +46,8 @@ function openUser(user){
  const f=$("userForm");f.reset();f.elements.username.value=user?.username||"";f.elements.username.readOnly=!!user;f.elements.role.value=user?.role||"Receptionist";f.elements.password.required=!user;$("userDialogTitle").textContent=user?"Edit user":"Add user";$("userDialog").showModal();
 }
 function render(){
-$("patientCount").textContent=data.patients.length;\nrenderUsers();
+$("patientCount").textContent=data.patients.length;
+renderUsers();
 $("appointmentCount").textContent=data.appointments.length;
 $("pendingCount").textContent=data.bills.filter(x=>!x.paid).length;
 $("collected").textContent=money(data.bills.filter(x=>x.paid).reduce((s,x)=>s+Number(x.amount),0));
