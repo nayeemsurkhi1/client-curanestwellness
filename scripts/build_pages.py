@@ -22,6 +22,9 @@ shutil.copy2(ROOT / "admin.html", OUTPUT / "admin.html")
 shutil.copy2(ROOT / "css" / "admin.css", OUTPUT / "css" / "admin.css")
 shutil.copy2(ROOT / "js" / "admin.js", OUTPUT / "js" / "admin.js")
 shutil.copy2(ROOT / "js" / "image-overrides.js", OUTPUT / "js" / "image-overrides.js")
+shutil.copy2(ROOT / "clinic-erp.html", OUTPUT / "clinic-erp.html")
+shutil.copy2(ROOT / "css" / "clinic-erp.css", OUTPUT / "css" / "clinic-erp.css")
+shutil.copy2(ROOT / "js" / "clinic-erp.js", OUTPUT / "js" / "clinic-erp.js")
 
 for name in ("fonts.googleapis.com", "fonts.gstatic.com"):
     if (ROOT / name).is_dir():
