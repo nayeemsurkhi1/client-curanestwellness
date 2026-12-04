@@ -1,16 +1,20 @@
-# CuraNest Wellness — Python, Django & AI Platform
+# CuraNest Wellness — Python-first Demo
 
-CuraNest is being reworked as a Python-first web application. The former static HTML/CSS/JavaScript website files are removed from this feature branch. The browser interface is now served by Django templates, with page routing and application logic in Python.
+CuraNest is being migrated to a Python-first web application. The interactive demo UI is written in Python with NiceGUI; Django handles enquiry persistence and administration; FastAPI provides a separate optional FAQ assistant.
 
-## Technology
-- Python 3.11+
-- Django and Django REST Framework
-- FastAPI for a separate AI FAQ service
-- Optional OpenAI API integration (server-side key only)
-- SQLite for local development; PostgreSQL recommended for production
-- Microsoft Azure as the intended cloud hosting platform
+## Stack
+- **UI:** NiceGUI (Python components; no hand-authored frontend HTML/CSS/JavaScript)
+- **Application/data:** Django + Django REST Framework
+- **AI service:** FastAPI with optional server-side OpenAI integration
+- **Local database:** SQLite
+- **Container:** Docker
+- **Cloud target:** Azure Container Apps (requires an Azure subscription and deployment configuration)
 
-## Run locally
+Browsers still render web interfaces through HTML/CSS internally. NiceGUI means you author the interface in Python rather than maintaining separate HTML/CSS/JavaScript files.
+
+## Run the demo locally
+
+Python 3.11+ is recommended.
 
 ```bash
 python -m venv .venv
@@ -19,24 +23,37 @@ python -m venv .venv
 pip install -r requirements.txt
 cp backend/.env.example backend/.env
 python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver
+python demo_app.py
 ```
 
-Open http://127.0.0.1:8000.
+Open http://127.0.0.1:8080.
 
-## Services
-- Django website: `GET /`
+The demo form saves test enquiries to the Django SQLite database. Do not enter real patient/health information.
+
+## Run with Docker
+
+```bash
+docker build -t curanest-demo .
+docker run --rm -p 8080:8080 -v curanest-data:/data \
+  -e DJANGO_SECRET_KEY="replace-with-a-long-random-secret" \
+  -e NICEGUI_STORAGE_SECRET="replace-with-another-long-random-secret" \
+  curanest-demo
+```
+
+Open http://127.0.0.1:8080.
+
+## Other services
 - Django health: `GET /api/health/`
-- Consultation enquiries: `POST /api/enquiries/`
-- Django staff administration: `/admin/`
-- FastAPI AI service: `uvicorn ai_service.main:app --app-dir backend --reload --port 8001`
-- FastAPI health: `GET /health`
-- AI FAQ: `POST /assistant/ask`
+- Django enquiries: `POST /api/enquiries/`
+- Django administration: `/admin/` (create a superuser with `python manage.py createsuperuser`)
+- FastAPI AI assistant: `uvicorn ai_service.main:app --app-dir backend --host 0.0.0.0 --port 8001`
 
-See [backend/README.md](backend/README.md) for details.
+## Public demo URL
 
-## Migration status
-The old static HTML/CSS/JavaScript website files are removed from this feature branch; the main branch remains unchanged. The Django homepage is a starter page, not a full recreation of all former website pages. Original page content, form behaviour, assets and workflows still need migration and validation. Azure resources, PostgreSQL, authentication, privacy controls, automated tests, monitoring and deployment are not yet configured.
+GitHub Pages cannot execute Python applications. The requested path `https://nayeemsurkhi1.github.io/client-curanestwellness/demo` can only serve static content; it cannot host this live NiceGUI/Django app. The Python app must first be deployed to a Python-capable host such as Azure Container Apps. After deployment, the GitHub Pages `/demo` page can link or redirect to that hosted app; the browser address will change to the hosted app URL unless a separately configured proxy/custom domain is used.
 
-The AI assistant is limited to general public website information. It must not diagnose, triage symptoms, interpret patient records or recommend treatment. Do not send personal or health information to the model provider.
+No cloud resources have been provisioned and this branch is not yet publicly deployed. Azure subscription access, resource configuration and production secrets are still required.
+
+## Safety and production status
+
+This is a demo scaffold, not a production healthcare platform. Before public use, configure HTTPS, secure secrets, authentication and role-based authorization, database backups, retention/consent controls, monitoring, automated tests and a managed production database. The FAQ assistant must not diagnose, interpret medical records or recommend treatment. Never send personal health information to an AI provider.
