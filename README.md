@@ -1,32 +1,42 @@
-# CURANEST Wellness — Full-Stack Python & AI Enhancement
+# CuraNest Wellness — Python, Django & AI Platform
 
-A separate backend enhancement branch for the existing CURANEST Wellness website. The original HTML/CSS/JavaScript front end is preserved; this branch adds a Python backend architecture intended to support enquiry processing, structured data validation and a guarded AI information assistant.
+CuraNest is being reworked as a Python-first web application. The former static HTML/CSS/JavaScript website files are removed from this feature branch. The browser interface is now served by Django templates, with page routing and application logic in Python.
 
-## Technology stack
+## Technology
+- Python 3.11+
+- Django and Django REST Framework
+- FastAPI for a separate AI FAQ service
+- Optional OpenAI API integration (server-side key only)
+- SQLite for local development; PostgreSQL recommended for production
+- Microsoft Azure as the intended cloud hosting platform
 
-- **Backend:** Python, Django, Django REST Framework
-- **AI service:** FastAPI with optional OpenAI API integration
-- **Data:** SQLite for local development; production database to be configured
-- **Cloud target:** Microsoft Azure deployment-ready configuration (deployment not yet provisioned)
-- **Existing frontend:** HTML5, CSS3 and JavaScript
+## Run locally
 
-## Architecture
+```bash
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+cp backend/.env.example backend/.env
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
 
-- Django owns consultation enquiry validation, persistence and admin workflows.
-- FastAPI runs as a separate service for general public-information FAQs.
-- The AI assistant is explicitly limited to website information. It must not diagnose, interpret medical records, recommend treatment or advise medication changes.
-- The OpenAI API key is server-side only. Personal enquiry details and health information must not be sent to the AI provider.
+Open http://127.0.0.1:8000.
 
-## Backend setup
+## Services
+- Django website: `GET /`
+- Django health: `GET /api/health/`
+- Consultation enquiries: `POST /api/enquiries/`
+- Django staff administration: `/admin/`
+- FastAPI AI service: `uvicorn ai_service.main:app --app-dir backend --reload --port 8001`
+- FastAPI health: `GET /health`
+- AI FAQ: `POST /assistant/ask`
 
-See [backend/README.md](backend/README.md) for installation, environment variables, API routes and the Azure production checklist.
+See [backend/README.md](backend/README.md) for details.
 
-## Current status
+## Migration status
+The old static HTML/CSS/JavaScript website files are removed from this feature branch; the main branch remains unchanged. The Django homepage is a starter page, not a full recreation of all former website pages. Original page content, form behaviour, assets and workflows still need migration and validation. Azure resources, PostgreSQL, authentication, privacy controls, automated tests, monitoring and deployment are not yet configured.
 
-- Existing website front end remains unchanged.
-- Django API and enquiry model are scaffolded.
-- FastAPI FAQ assistant service is scaffolded.
-- Local setup and API examples are documented.
-- Azure resources, production database, authentication, privacy controls, automated tests and frontend-to-backend integration remain to be configured and tested.
-
-This branch is a development implementation, not a deployed production service. Do not use real client or patient information until security, privacy, consent, access controls and operational safeguards have been reviewed.
+The AI assistant is limited to general public website information. It must not diagnose, triage symptoms, interpret patient records or recommend treatment. Do not send personal or health information to the model provider.
