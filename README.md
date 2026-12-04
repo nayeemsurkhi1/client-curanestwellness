@@ -1,26 +1,32 @@
-# CURANEST Wellness — Static Client Website
+# CURANEST Wellness — Full-Stack Python & AI Enhancement
 
-A responsive static HTML/CSS/JavaScript recreation of the public CURANEST Holistic Health Hub website.
+A separate backend enhancement branch for the existing CURANEST Wellness website. The original HTML/CSS/JavaScript front end is preserved; this branch adds a Python backend architecture intended to support enquiry processing, structured data validation and a guarded AI information assistant.
 
-## Pages / Sections
-Home, About, Services, Consultation, Testimonials, Blog, Contact, plus FAQ.
+## Technology stack
 
-## Run locally
-Open `index.html` in a modern browser. No build tools or framework are required.
+- **Backend:** Python, Django, Django REST Framework
+- **AI service:** FastAPI with optional OpenAI API integration
+- **Data:** SQLite for local development; production database to be configured
+- **Cloud target:** Microsoft Azure deployment-ready configuration (deployment not yet provisioned)
+- **Existing frontend:** HTML5, CSS3 and JavaScript
 
-## Features
-- Responsive navigation and mobile menu
-- Service category filters
-- Testimonial carousel
-- FAQ accordion using native HTML details/summary
-- Consultation form with browser validation and WhatsApp handoff
-- Original website's Razorpay, WhatsApp and social destination links
+## Architecture
 
-## Image assets
-The HTML/CSS currently references the live site's image assets at `https://curanestwellness.com/assets/...` because the image binaries could not be fetched from this runtime. The `assets/` directory is intentionally present for client-provided/licensed local copies. To make the project fully self-contained, place the authorized images there and update the corresponding URLs to local `assets/...` paths.
+- Django owns consultation enquiry validation, persistence and admin workflows.
+- FastAPI runs as a separate service for general public-information FAQs.
+- The AI assistant is explicitly limited to website information. It must not diagnose, interpret medical records, recommend treatment or advise medication changes.
+- The OpenAI API key is server-side only. Personal enquiry details and health information must not be sent to the AI provider.
 
-## Form handling
-The consultation form validates in the browser and opens WhatsApp with the entered details. It does not store submissions or send data to a backend.
+## Backend setup
 
-## Notes
-This is a static front-end recreation based on publicly visible website content and navigation. It is not an exact pixel-perfect copy and does not include a CMS, database, or backend form processor. Confirm that you have permission to reuse the client's logos, photos and testimonials before production use.
+See [backend/README.md](backend/README.md) for installation, environment variables, API routes and the Azure production checklist.
+
+## Current status
+
+- Existing website front end remains unchanged.
+- Django API and enquiry model are scaffolded.
+- FastAPI FAQ assistant service is scaffolded.
+- Local setup and API examples are documented.
+- Azure resources, production database, authentication, privacy controls, automated tests and frontend-to-backend integration remain to be configured and tested.
+
+This branch is a development implementation, not a deployed production service. Do not use real client or patient information until security, privacy, consent, access controls and operational safeguards have been reviewed.
