@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CuraNest Wellness | Holistic Health Hub</title>
+  <meta name="description" content="CuraNest Wellness — explore services and request consultation information.">
+  <style>
+    :root{font-family:Arial,sans-serif;color:#20332e;background:#f5f8f5}*{box-sizing:border-box}body{margin:0}
+    header{background:#fff;border-bottom:1px solid #e3ebe5;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+    .brand{font-size:23px;font-weight:700;color:#245c4b}nav a{margin-left:22px;color:#34584c;text-decoration:none;font-size:14px}
+    main{max-width:1080px;margin:auto;padding:56px 24px}.hero{background:#e6f0e9;border-radius:22px;padding:56px 7%;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+    h1{font-size:42px;line-height:1.12;margin:0 0 18px;color:#214d40}.lead{font-size:17px;line-height:1.7;color:#50685e}
+    .cta{display:inline-block;background:#28634f;color:white;padding:13px 21px;border-radius:8px;text-decoration:none;margin-top:14px}
+    .panel{background:#fff;border-radius:18px;padding:26px;box-shadow:0 10px 30px #183c2810}.panel h2{margin-top:0}
+    .services{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:42px}.service{background:#fff;border:1px solid #e4ebe5;border-radius:14px;padding:22px}
+    .service h3{color:#28634f;margin-top:0}footer{text-align:center;padding:28px;color:#61756b;font-size:13px}
+    @media(max-width:700px){header{display:block}nav{margin-top:12px}nav a{margin:0 14px 0 0}.hero{grid-template-columns:1fr;padding:34px 25px}h1{font-size:34px}.services{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header><div class="brand">CuraNest Wellness</div><nav><a href="#services">Services</a><a href="#consultation">Consultation</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero">
+  <div><h1>Care that supports your wellness journey</h1><p class="lead">Explore CuraNest wellness services and connect with the team for general information and consultation requests.</p><a class="cta" href="#consultation">Request a consultation</a></div>
+  <div class="panel"><h2>Welcome to CuraNest</h2><p class="lead">A welcoming place to learn about available wellness services, ask questions and request a consultation.</p></div>
+</section>
+<section id="services"><h2>Our services</h2><div class="services">{% for name, description in services %}<article class="service"><h3>{{ name }}</h3><p>{{ description }}</p></article>{% endfor %}</div></section>
+<section id="consultation" class="panel" style="margin-top:38px"><h2>Consultation enquiries</h2><p>Use the consultation enquiry endpoint to submit a request. The team can follow up using the contact details you provide.</p><a class="cta" href="/admin/">Staff portal</a></section>
+<section id="contact"><h2>Contact CuraNest</h2><p>For service suitability, current availability, fees or clinical questions, contact the clinic directly.</p></section>
+</main>
+<footer>CuraNest Wellness · General information only; not medical advice.</footer>
+</body></html>
